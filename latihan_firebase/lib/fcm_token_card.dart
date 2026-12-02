@@ -2,58 +2,16 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Kartu untuk menampilkan FCM Token + tombol salin + Subscribe/Unsubscribe topic.
+/// Kartu untuk menampilkan FCM Token + tombol salin.
 /// Token ini yang nanti ditempel di Postman.
-class FcmTokenCard extends StatefulWidget {
+class FcmTokenCard extends StatelessWidget {
   const FcmTokenCard({super.key});
-
-  @override
-  State<FcmTokenCard> createState() => _FcmTokenCardState();
-}
-
-class _FcmTokenCardState extends State<FcmTokenCard> {
-  // Default true karena NotificationService.init() langsung subscribe ke 'kelas'
-  bool _isSubscribedKelas = true;
-  bool _isProcessingTopic = false;
-  late final Future<String?> _tokenFuture =
-      // ignore: deprecated_member_use
-      FirebaseMessaging.instance.getToken();
-
-  Future<void> _setTopicSubscription(bool subscribe) async {
-    setState(() => _isProcessingTopic = true);
-    try {
-      if (subscribe) {
-        await FirebaseMessaging.instance.subscribeToTopic('kelas');
-      } else {
-        await FirebaseMessaging.instance.unsubscribeFromTopic('kelas');
-      }
-      if (!mounted) return;
-      setState(() => _isSubscribedKelas = subscribe);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            subscribe
-                ? 'Berhasil subscribe ke topic "kelas"'
-                : 'Berhasil unsubscribe dari topic "kelas"',
-          ),
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal mengubah topic: $e')),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isProcessingTopic = false);
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<String?>(
-      future: _tokenFuture,
+      // ignore: deprecated_member_use
+      future: FirebaseMessaging.instance.getToken(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const CircularProgressIndicator();
@@ -83,40 +41,42 @@ class _FcmTokenCardState extends State<FcmTokenCard> {
                     );
                   },
                 ),
-                const Divider(height: 24),
-                Row(
-                  children: [
-                    const Text(
-                      'Topic "kelas": ',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    Text(
-                      _isSubscribedKelas ? 'Subscribed' : 'Unsubscribed',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: _isSubscribedKelas ? Colors.green : Colors.red,
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 12),
+                const Text(
+                  'Topic "kelas":',
+                  style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                Row(
                   children: [
-                    ElevatedButton.icon(
-                      icon: const Icon(Icons.notifications_active),
-                      label: const Text('Subscribe'),
-                      onPressed: _isProcessingTopic || _isSubscribedKelas
-                          ? null
-                          : () => _setTopicSubscription(true),
+                    ElevatedButton(
+                      onPressed: () async {
+                        await FirebaseMessaging.instance
+                            .subscribeToTopic('kelas');
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Berhasil subscribe topic kelas'),
+                            ),
+                          );
+                        }
+                      },
+                      child: const Text('Subscribe'),
                     ),
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.notifications_off),
-                      label: const Text('Unsubscribe'),
-                      onPressed: _isProcessingTopic || !_isSubscribedKelas
-                          ? null
-                          : () => _setTopicSubscription(false),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () async {
+                        await FirebaseMessaging.instance
+                            .unsubscribeFromTopic('kelas');
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Berhasil unsubscribe topic kelas'),
+                            ),
+                          );
+                        }
+                      },
+                      child: const Text('Unsubscribe'),
                     ),
                   ],
                 ),
@@ -128,4 +88,3 @@ class _FcmTokenCardState extends State<FcmTokenCard> {
     );
   }
 }
-

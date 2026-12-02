@@ -12,7 +12,7 @@ class NotificationDetailScreen extends StatelessWidget {
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
       ..remove('body');
-    final isPromo = data['kategori']?.toString().toLowerCase() == 'promo';
+    final isPromo = data['kategori'] == 'promo';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
@@ -22,7 +22,7 @@ class NotificationDetailScreen extends StatelessWidget {
           Icon(
             isPromo ? Icons.shopping_cart : Icons.notifications_active,
             size: 80,
-            color: isPromo ? Colors.green : Colors.orange,
+            color: Colors.orange,
           ),
           const SizedBox(height: 16),
           Text(
