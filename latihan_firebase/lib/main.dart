@@ -1,18 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'firebase_options.dart';
+import 'package:latihan_firebase/firebase_options.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:latihan_firebase/notification_service.dart';
+import 'package:latihan_firebase/fcm_token_card.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Inisialisasi Firebase
-  // Inisialisasi menggunakan opsi yang di-generate sesuai platform
+
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
   //   await Firebase.initializeApp();
+  
+  // Daftarkan handler untuk pesan saat aplikasi background / mati   // BARU
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
 
   runApp(const MyApp());
+
+  // Inisialisasi notifikasi (izin, token, listener)                  // BARU
+  await NotificationService.init();
+
 }
 
 class MyApp extends StatelessWidget {
@@ -22,6 +34,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Firebase Auth Simple',
+      navigatorKey: navigatorKey,
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
@@ -176,8 +189,8 @@ class UserInfoScreen extends StatelessWidget {
           )
         ],
       ),
-      body: Center(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -226,6 +239,8 @@ class UserInfoScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),     // <-- BARU
+              const FcmTokenCard(),           // <-- BARU
             ],
           ),
         ),
