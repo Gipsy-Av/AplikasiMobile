@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "FCM HTTP v1 - latihan_firebase",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "project_id",
+      "value": "flutter-project-10e2f",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "TEMPEL_ACCESS_TOKEN_YA29_DI_SINI",
+      "type": "string"
+    },
+    {
+      "key": "fcm_token",
+      "value": "TEMPEL_FCM_TOKEN_DI_SINI",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Kirim ke 1 Device (Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"token\": \"{{fcm_token}}\",\n    \"notification\": {\n      \"title\": \"Halo Mahasiswa\",\n      \"body\": \"Ini notifikasi pertama dari Postman\"\n    },\n    \"data\": {\n      \"kategori\": \"pengumuman\",\n      \"id_pesan\": \"001\",\n      \"isi_lengkap\": \"Kuliah besok dimulai jam 19.00 di Lab 3\"\n    },\n    \"android\": {\n      \"priority\": \"high\",\n      \"notification\": {\n        \"channel_id\": \"high_importance_channel\"\n      }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "https://fcm.googleapis.com/v1/projects/{{project_id}}/messages:send",
+          "protocol": "https",
+          "host": [
+            "fcm",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "projects",
+            "{{project_id}}",
+            "messages:send"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Kirim ke Topic kelas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"topic\": \"kelas\",\n    \"notification\": {\n      \"title\": \"Pengumuman Kelas\",\n      \"body\": \"Tugas FCM dikumpulkan minggu depan\"\n    },\n    \"data\": {\n      \"kategori\": \"tugas\",\n      \"deadline\": \"2026-11-30\"\n    },\n    \"android\": {\n      \"priority\": \"high\",\n      \"notification\": {\n        \"channel_id\": \"high_importance_channel\"\n      }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "https://fcm.googleapis.com/v1/projects/{{project_id}}/messages:send",
+          "protocol": "https",
+          "host": [
+            "fcm",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "projects",
+            "{{project_id}}",
+            "messages:send"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Kirim Promo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"token\": \"{{fcm_token}}\",\n    \"notification\": {\n      \"title\": \"Promo Spesial\",\n      \"body\": \"Diskon 50% hari ini\"\n    },\n    \"data\": {\n      \"kategori\": \"promo\"\n    },\n    \"android\": {\n      \"priority\": \"high\",\n      \"notification\": {\n        \"channel_id\": \"high_importance_channel\"\n      }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "https://fcm.googleapis.com/v1/projects/{{project_id}}/messages:send",
+          "protocol": "https",
+          "host": [
+            "fcm",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "projects",
+            "{{project_id}}",
+            "messages:send"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Kirim Notifikasi Gambar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": {\n    \"token\": \"{{fcm_token}}\",\n    \"notification\": {\n      \"title\": \"Notifikasi Gambar\",\n      \"body\": \"Cek gambar di notifikasi\",\n      \"image\": \"https://picsum.photos/600/300\"\n    },\n    \"android\": {\n      \"priority\": \"high\",\n      \"notification\": {\n        \"channel_id\": \"high_importance_channel\"\n      }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "https://fcm.googleapis.com/v1/projects/{{project_id}}/messages:send",
+          "protocol": "https",
+          "host": [
+            "fcm",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "projects",
+            "{{project_id}}",
+            "messages:send"
+          ]
+        }
+      }
+    }
+  ]
+}
